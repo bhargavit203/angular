@@ -1,0 +1,52 @@
+<div class="page">
+  <h2>Country Weather Explorer</h2>
+
+  <input
+    type="text"
+    placeholder="Search country..."
+    [(ngModel)]="searchText"
+    (input)="onSearch()"
+  />
+
+  <p *ngIf="loading">Loading countries...</p>
+
+  <!-- Search dropdown -->
+  <div class="search-results" *ngIf="searchText && filteredCountries.length">
+    <div
+      class="search-item"
+      *ngFor="let c of filteredCountries"
+      (click)="navigateTo(c)"
+    >
+      <img [src]="c.flags.png" alt="flag" />
+      <span>{{ c.name.common }}</span>
+    </div>
+  </div>
+
+  <!-- World Map -->
+  <div class="map-wrapper">
+    <img class="world-map" src="https://upload.wikimedia.org/wikipedia/commons/8/80/World_map_-_low_resolution.svg" alt="world map" />
+
+    <!-- Country Dots -->
+    <div
+      class="dot"
+      *ngFor="let c of countries"
+      [style.left.%]="lngToX(c.latlng[1])"
+      [style.top.%]="latToY(c.latlng[0])"
+      (mouseenter)="showTooltip(c, $event)"
+      (mouseleave)="hoveredCountry = null"
+      (click)="navigateTo(c)"
+    ></div>
+
+    <!-- Tooltip -->
+    <div
+      class="tooltip"
+      *ngIf="hoveredCountry"
+      [style.left.px]="tooltipX"
+      [style.top.px]="tooltipY"
+    >
+      <img [src]="hoveredCountry.flags?.png" alt="flag" />
+      <strong>{{ hoveredCountry.name?.common }}</strong>
+      <span>{{ hoveredCountry.region }}</span>
+    </div>
+  </div>
+</div>

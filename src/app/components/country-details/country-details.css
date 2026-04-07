@@ -1,0 +1,72 @@
+/* Page center alignment */
+.page-center {
+  display: flex;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+/* Loader */
+.loader-card {
+  padding: 20px 30px;
+  font-size: 16px;
+  background: #f4f4f4;
+  border-radius: 10px;
+}
+
+/* Country main card */
+.country-card {
+  width: 380px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+  padding: 20px;
+  text-align: center;
+}
+
+/* Flag */
+.flag {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* Country title */
+.country-name {
+  margin: 15px 0;
+  color: #222;
+}
+
+/* Info section */
+.info {
+  text-align: left;
+  margin-top: 10px;
+}
+
+.info p {
+  margin: 6px 0;
+  font-size: 14px;
+}
+
+.info span {
+  font-weight: 600;
+}
+
+/* Weather card */
+.weather-card {
+  margin-top: 20px;
+  background: #f1f7ff;
+  border-radius: 10px;
+  padding: 15px;
+  text-align: left;
+}
+
+.weather-card h3 {
+  margin-bottom: 10px;
+}
+
+/* Error text */
+.error {
+  color: #d32f2f;
+  font-weight: 500;
+}

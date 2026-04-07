@@ -1,0 +1,63 @@
+<!-- Loading Country -->
+<div class="page-center" *ngIf="loadingCountry">
+  <div class="loader-card">
+    Loading country details...
+  </div>
+</div>
+
+<!-- Country Card -->
+<div class="page-center" *ngIf="!loadingCountry && country">
+  <div class="country-card">
+
+    <!-- Flag -->
+    <img
+      class="flag"
+      [src]="country.flags?.png"
+      alt="Country flag"
+    />
+
+    <!-- Country Info -->
+    <h2 class="country-name">
+      {{ country.name?.common || 'N/A' }}
+    </h2>
+
+    <div class="info">
+      <p><span>Capital:</span> {{ country.capital?.[0] || 'N/A' }}</p>
+      <p><span>Population:</span> {{ country.population | number }}</p>
+      <p><span>Region:</span> {{ country.region || 'N/A' }}</p>
+
+      <p>
+        <span>Currency:</span>
+        <ng-container *ngIf="country.currencies | keyvalue as curr">
+          {{ curr[0]?.value?.name || 'N/A' }}
+        </ng-container>
+      </p>
+    </div>
+
+    <!-- Weather Section -->
+    <div class="weather-card">
+
+      <p *ngIf="loadingWeather">Loading weather...</p>
+
+      <div *ngIf="weather">
+        <h3>Weather in {{ country.capital?.[0] }}</h3>
+        <p>Temperature: {{ weather.main?.temp }} °C</p>
+        <p>Condition: {{ weather.weather?.[0]?.description }}</p>
+        <p>Humidity: {{ weather.main?.humidity }}%</p>
+        <p>Wind: {{ weather.wind?.speed }} m/s</p>
+      </div>
+
+      <p *ngIf="!weather && !loadingWeather" class="error">
+        {{ errorMessage || 'Weather data not available' }}
+      </p>
+
+    </div>
+  </div>
+</div>
+
+<!-- Error  -->
+<div class="page-center" *ngIf="!loadingCountry && !country">
+  <p class="error">
+    {{ errorMessage || 'Country not found' }}
+  </p>
+</div>
